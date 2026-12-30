@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Cinematic Hero Slider -->
+<section class="hero-slider" id="heroSlider">
+    <div class="slides-wrapper">
+        {% for person in hero_slides %}
+        <div class="hero-slide {% if loop.first %}active{% endif %}">
+            <div class="hero-bg" style="background-image: url('{{ person.image_url }}');"></div>
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <span class="hero-badge">{{ person.category }}</span>
+                <h1 class="hero-title">{{ person.name }}</h1>
+                <p class="hero-subtitle">{{ person.profession }} &bull; {{ person.nationality }}</p>
+                <p class="hero-quote">"{{ person.quotes[0] if person.quotes else person.major_contributions }}"</p>
+                <div class="hero-actions">
+                    <a href="{{ url_for('profile', slug=person.slug) }}" class="btn btn-gold">Read Biography</a>
+                    <a href="{{ url_for('explore') }}" class="btn btn-outline">Explore {{ total_count }}+ Legends</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <button class="slider-btn prev" id="prevSlide" aria-label="Previous slide">&#10094;</button>
+    <button class="slider-btn next" id="nextSlide" aria-label="Next slide">&#10095;</button>
+    <div class="slider-dots" id="sliderDots">
+        {% for person in hero_slides %}
+        <button class="dot {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}" aria-label="Slide {{ loop.index }}"></button>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Quick Search Bar -->
+<section class="search-banner">
+    <div class="container">
+        <form action="{{ url_for('explore') }}" method="get" class="hero-search-form">
+            <input type="text" name="q" placeholder="Search by name, profession, country, or category..." autocomplete="off">
+            <button type="submit" class="btn btn-gold">Search Encyclopedia</button>
+        </form>
+    </div>
+</section>
+
+<!-- Featured Personalities -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">Spotlight</span>
+                <h2>Featured Personalities</h2>
+            </div>
+            <a href="{{ url_for('explore') }}" class="view-all">View All &rarr;</a>
+        </div>
+        <div class="cards-grid">
+            {% for person in featured %}
+            <a href="{{ url_for('profile', slug=person.slug) }}" class="legend-card">
+                <div class="card-img-wrap">
+                    <img src="{{ person.image_url }}" alt="{{ person.name }}" loading="lazy" onerror="this.src='/static/images/default-portrait.svg'">
+                    <div class="card-overlay"></div>
+                    <span class="card-cat">{{ person.category }}</span>
+                </div>
+                <div class="card-body">
+                    <h3>{{ person.name }}</h3>
+                    <p>{{ person.profession }}</p>
+                    <span class="card-meta">{{ person.nationality }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Explore Categories -->
+<section class="section section-dark" id="categories">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">Encyclopedia Index</span>
+                <h2>Explore Categories</h2>
+            </div>
+            <span class="section-count">{{ categories|length }} Categories</span>
+        </div>
+        <div class="categories-grid">
+            {% for cat in categories %}
+            <a href="{{ url_for('explore', category=cat.name) }}" class="category-card">
+                <div class="cat-bg" style="background-image: url('{{ cat.image_url }}');"></div>
+                <div class="cat-overlay"></div>
+                <div class="cat-content">
+                    <h3>{{ cat.name }}</h3>
+                    <span>{{ cat.count }} Personalities</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Popular Personalities -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">Most Viewed</span>
+                <h2>Popular Personalities</h2>
+            </div>
+            <a href="{{ url_for('explore') }}" class="view-all">Explore More &rarr;</a>
+        </div>
+        <div class="cards-grid">
+            {% for person in popular %}
+            <a href="{{ url_for('profile', slug=person.slug) }}" class="legend-card">
+                <div class="card-img-wrap">
+                    <img src="{{ person.image_url }}" alt="{{ person.name }}" loading="lazy" onerror="this.src='/static/images/default-portrait.svg'">
+                    <div class="card-overlay"></div>
+                    <span class="card-cat">{{ person.category }}</span>
+                </div>
+                <div class="card-body">
+                    <h3>{{ person.name }}</h3>
+                    <p>{{ person.profession }}</p>
+                    <span class="card-meta">{{ person.nationality }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Inspirational Personality Section -->
+<section class="section section-gold-accent">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">Words of Wisdom</span>
+                <h2>Inspirational Voices</h2>
+            </div>
+        </div>
+        <div class="quotes-grid">
+            {% for person in inspirational %}
+            <div class="quote-card">
+                <div class="quote-mark">&ldquo;</div>
+                <p class="quote-text">{{ person.quotes[0] }}</p>
+                <a href="{{ url_for('profile', slug=person.slug) }}" class="quote-author">
+                    <img src="{{ person.image_url }}" alt="{{ person.name }}" onerror="this.src='/static/images/default-portrait.svg'">
+                    <div>
+                        <strong>{{ person.name }}</strong>
+                        <span>{{ person.profession }}</span>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Recently Added Personalities -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">Fresh Entries</span>
+                <h2>Recently Added</h2>
+            </div>
+            <a href="{{ url_for('explore') }}" class="view-all">Browse All &rarr;</a>
+        </div>
+        <div class="cards-grid">
+            {% for person in recently_added %}
+            <a href="{{ url_for('profile', slug=person.slug) }}" class="legend-card">
+                <div class="card-img-wrap">
+                    <img src="{{ person.image_url }}" alt="{{ person.name }}" loading="lazy" onerror="this.src='/static/images/default-portrait.svg'">
+                    <div class="card-overlay"></div>
+                    <span class="card-cat">New</span>
+                </div>
+                <div class="card-body">
+                    <h3>{{ person.name }}</h3>
+                    <p>{{ person.profession }}</p>
+                    <span class="card-meta">{{ person.category }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Legendary Cinema Section -->
+<section class="section section-dark" id="legendary-cinema">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">Movies That Made History</span>
+                <h2>LEGENDARY CINEMA</h2>
+            </div>
+            <a href="{{ url_for('movies_list') }}" class="view-all">Explore All {{ total_movies }} Films &rarr;</a>
+        </div>
+        <div class="cards-grid">
+            {% for movie in featured_movies %}
+            <a href="{{ url_for('movie_detail', slug=movie.slug) }}" class="legend-card movie-card">
+                <div class="card-img-wrap">
+                    <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" loading="lazy" onerror="this.src='/static/images/default-movie.svg'">
+                    <div class="card-overlay"></div>
+                    <span class="card-cat">{{ movie.year }} &bull; {{ movie.language }}</span>
+                </div>
+                <div class="card-body">
+                    <h3>{{ movie.title }}</h3>
+                    <p>{{ movie.genre }}</p>
+                    <span class="card-meta">Dir. {{ movie.director }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Browse All CTA -->
+<section class="cta-section">
+    <div class="container cta-box">
+        <h2>Discover All {{ total_count }} Famous Personalities</h2>
+        <p>Filter by category, country, or profession in our complete encyclopedia.</p>
+        <a href="{{ url_for('explore') }}" class="btn btn-gold">Browse Complete Encyclopedia</a>
+    </div>
+</section>
+{% endblock %}

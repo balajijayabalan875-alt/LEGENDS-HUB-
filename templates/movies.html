@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Legendary Cinema – LEGENDS HUB{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <span class="section-tag">Movies That Made History</span>
+        <h1>LEGENDARY CINEMA</h1>
+        <p>Explore {{ total_results }} iconic films across Hollywood, Indian, Malayalam, Tamil, and World Cinema.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <form action="{{ url_for('movies_list') }}" method="get" class="filter-bar">
+            <div class="filter-group filter-search">
+                <label for="q">Search Movies</label>
+                <input type="text" id="q" name="q" placeholder="Title, director, cast, genre..." value="{{ query }}">
+            </div>
+
+            <div class="filter-group">
+                <label for="category">Collection</label>
+                <select id="category" name="category">
+                    <option value="">All Collections</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="language">Language</label>
+                <select id="language" name="language">
+                    <option value="">All Languages</option>
+                    {% for lang in languages %}
+                    <option value="{{ lang }}" {% if selected_language == lang %}selected{% endif %}>{{ lang }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn btn-gold">Filter</button>
+                {% if query or selected_category or selected_language %}
+                <a href="{{ url_for('movies_list') }}" class="btn btn-outline">Reset</a>
+                {% endif %}
+            </div>
+        </form>
+
+        {% if movies %}
+        <div class="cards-grid">
+            {% for movie in movies %}
+            <a href="{{ url_for('movie_detail', slug=movie.slug) }}" class="legend-card movie-card">
+                <div class="card-img-wrap">
+                    <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" loading="lazy" onerror="this.src='/static/images/default-movie.svg'">
+                    <div class="card-overlay"></div>
+                    <span class="card-cat">{{ movie.year }} &bull; {{ movie.language }}</span>
+                </div>
+                <div class="card-body">
+                    <h3>{{ movie.title }}</h3>
+                    <p>{{ movie.genre }}</p>
+                    <span class="card-meta">Dir. {{ movie.director }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No movies found</h3>
+            <p>Try adjusting your search or clearing the filters.</p>
+            <a href="{{ url_for('movies_list') }}" class="btn btn-gold">View All Movies</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

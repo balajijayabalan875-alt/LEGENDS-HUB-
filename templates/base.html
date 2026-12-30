@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LEGENDS HUB – The World of Great Personalities{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="{{ url_for('index') }}" class="brand">
+                <span class="brand-title">LEGENDS HUB</span>
+                <span class="brand-sub">The World of Great Personalities</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('explore') }}" class="{% if request.endpoint == 'explore' %}active{% endif %}">Explore All</a>
+                <a href="{{ url_for('movies_list') }}" class="{% if request.endpoint in ['movies_list', 'movie_detail'] %}active{% endif %}">Legendary Cinema</a>
+                <a href="{{ url_for('index') }}#categories">Categories</a>
+                <form action="{{ url_for('explore') }}" method="get" class="nav-search">
+                    <input type="text" name="q" placeholder="Search legends..." value="{{ request.args.get('q', '') }}" autocomplete="off">
+                    <button type="submit" aria-label="Search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>LEGENDS HUB</h3>
+                <p>The World of Great Personalities — A curated encyclopedia celebrating over 100 icons who shaped science, art, leadership, cinema, and humanity.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('explore') }}">Browse Encyclopedia</a>
+                <a href="{{ url_for('index') }}#categories">Explore Categories</a>
+            </div>
+            <div class="footer-links">
+                <h4>Featured Categories</h4>
+                <a href="{{ url_for('explore', category='Scientists and Inventors') }}">Scientists & Inventors</a>
+                <a href="{{ url_for('explore', category='Indian Freedom Fighters') }}">Indian Freedom Fighters</a>
+                <a href="{{ url_for('explore', category='Malayalam Cinema Personalities') }}">Malayalam Cinema</a>
+                <a href="{{ url_for('explore', category='Space Scientists and Astronauts') }}">Space & Astronauts</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LEGENDS HUB. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

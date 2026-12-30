@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Not Found – LEGENDS HUB{% endblock %}
+
+{% block content %}
+<section class="section" style="min-height: 60vh; display: flex; align-items: center;">
+    <div class="container empty-state">
+        <span class="section-tag">404</span>
+        <h1>Personality Not Found</h1>
+        <p>The legend you are looking for could not be found in our encyclopedia.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-gold">Return Home</a>
+    </div>
+</section>
+{% endblock %}

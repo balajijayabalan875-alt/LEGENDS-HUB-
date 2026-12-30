@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Explore Personalities – LEGENDS HUB{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <span class="section-tag">Encyclopedia</span>
+        <h1>Explore Personalities</h1>
+        <p>Search and filter through {{ total_results }} legendary figures from around the world.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <form action="{{ url_for('explore') }}" method="get" class="filter-bar">
+            <div class="filter-group filter-search">
+                <label for="q">Search</label>
+                <input type="text" id="q" name="q" placeholder="Name, profession, country, category..." value="{{ query }}">
+            </div>
+
+            <div class="filter-group">
+                <label for="category">Category</label>
+                <select id="category" name="category">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="country">Nationality</label>
+                <select id="country" name="country">
+                    <option value="">All Countries</option>
+                    {% for c in countries %}
+                    <option value="{{ c }}" {% if selected_country == c %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sort">Sort</label>
+                <select id="sort" name="sort">
+                    <option value="">Default</option>
+                    <option value="az" {% if selected_sort == 'az' %}selected{% endif %}>Name (A–Z)</option>
+                    <option value="za" {% if selected_sort == 'za' %}selected{% endif %}>Name (Z–A)</option>
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn btn-gold">Apply</button>
+                {% if query or selected_category or selected_country %}
+                <a href="{{ url_for('explore') }}" class="btn btn-outline">Reset</a>
+                {% endif %}
+            </div>
+        </form>
+
+        <div class="results-info">
+            <span>Showing <strong>{{ personalities|length }}</strong> of <strong>{{ total_results }}</strong> personalities</span>
+            {% if selected_category %}
+            <span class="active-filter">Category: {{ selected_category }}</span>
+            {% endif %}
+            {% if selected_country %}
+            <span class="active-filter">Nationality: {{ selected_country }}</span>
+            {% endif %}
+        </div>
+
+        {% if personalities %}
+        <div class="cards-grid">
+            {% for person in personalities %}
+            <a href="{{ url_for('profile', slug=person.slug) }}" class="legend-card">
+                <div class="card-img-wrap">
+                    <img src="{{ person.image_url }}" alt="{{ person.name }}" loading="lazy" onerror="this.src='/static/images/default-portrait.svg'">
+                    <div class="card-overlay"></div>
+                    <span class="card-cat">{{ person.category }}</span>
+                </div>
+                <div class="card-body">
+                    <h3>{{ person.name }}</h3>
+                    <p>{{ person.profession }}</p>
+                    <span class="card-meta">{{ person.nationality }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if total_pages > 1 %}
+        <div class="pagination">
+            {% if page > 1 %}
+            <a href="{{ url_for('explore', q=query, category=selected_category, country=selected_country, sort=selected_sort, page=page-1) }}" class="page-link">&laquo; Prev</a>
+            {% endif %}
+
+            {% for p in range(1, total_pages + 1) %}
+            <a href="{{ url_for('explore', q=query, category=selected_category, country=selected_country, sort=selected_sort, page=p) }}" class="page-link {% if p == page %}active{% endif %}">{{ p }}</a>
+            {% endfor %}
+
+            {% if page < total_pages %}
+            <a href="{{ url_for('explore', q=query, category=selected_category, country=selected_country, sort=selected_sort, page=page+1) }}" class="page-link">Next &raquo;</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="empty-state">
+            <h3>No personalities found</h3>
+            <p>Try adjusting your search query or clearing the filters.</p>
+            <a href="{{ url_for('explore') }}" class="btn btn-gold">View All Personalities</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

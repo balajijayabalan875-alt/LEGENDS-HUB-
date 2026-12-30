@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="mbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e1e"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#mbg)"/>
+  <rect x="40" y="60" width="320" height="480" fill="none" stroke="#d4af37" stroke-width="2" rx="8"/>
+  <circle cx="200" cy="270" r="48" fill="none" stroke="#d4af37" stroke-width="2"/>
+  <polygon points="185,248 185,292 225,270" fill="#d4af37"/>
+  <text x="200" y="370" font-family="Georgia, serif" font-size="18" fill="#d4af37" text-anchor="middle" letter-spacing="3">LEGENDARY CINEMA</text>
+</svg>

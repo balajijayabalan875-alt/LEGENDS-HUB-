@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}{{ movie.title }} ({{ movie.year }}) – LEGENDS HUB{% endblock %}
+
+{% block content %}
+<section class="profile-hero">
+    <div class="profile-hero-bg" style="background-image: url('{{ movie.backdrop_url }}');"></div>
+    <div class="profile-hero-overlay"></div>
+    <div class="container profile-hero-content">
+        <div class="profile-portrait-frame">
+            <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" onerror="this.src='/static/images/default-movie.svg'">
+        </div>
+        <div class="profile-hero-text">
+            <a href="{{ url_for('movies_list', category=movie.category) }}" class="hero-badge">{{ movie.category }}</a>
+            <h1 class="profile-name">{{ movie.title }}</h1>
+            <p class="profile-profession">Directed by {{ movie.director }}</p>
+            <div class="profile-meta-pills">
+                <span class="pill-gold">{{ movie.year }}</span>
+                <span>{{ movie.language }}</span>
+                <span>{{ movie.genre }}</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container profile-layout">
+        <div class="profile-main">
+            <div class="bio-block">
+                <h2>Synopsis</h2>
+                <p>{{ movie.synopsis }}</p>
+            </div>
+
+            <div class="bio-block">
+                <h2>Main Cast</h2>
+                <ul class="gold-list">
+                    {% for actor in movie.cast %}
+                    <li>{{ actor }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <aside class="profile-sidebar">
+            <div class="sidebar-card">
+                <h3>Film Details</h3>
+                <dl class="facts-list">
+                    <dt>Title</dt>
+                    <dd>{{ movie.title }}</dd>
+
+                    <dt>Release Year</dt>
+                    <dd>{{ movie.year }}</dd>
+
+                    <dt>Language</dt>
+                    <dd>{{ movie.language }}</dd>
+
+                    <dt>Director</dt>
+                    <dd>{{ movie.director }}</dd>
+
+                    <dt>Genre</dt>
+                    <dd>{{ movie.genre }}</dd>
+
+                    <dt>Collection</dt>
+                    <dd><a href="{{ url_for('movies_list', category=movie.category) }}" class="gold-link">{{ movie.category }}</a></dd>
+                </dl>
+            </div>
+
+            {% if movie.awards %}
+            <div class="sidebar-card">
+                <h3>Awards &amp; Recognition</h3>
+                <ul class="gold-list">
+                    {% for aw in movie.awards %}
+                    <li>{{ aw }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </aside>
+    </div>
+</section>
+
+{% if related %}
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">More in {{ movie.category }}</span>
+                <h2>Related Films</h2>
+            </div>
+            <a href="{{ url_for('movies_list', category=movie.category) }}" class="view-all">View Collection &rarr;</a>
+        </div>
+        <div class="cards-grid">
+            {% for rel in related %}
+            <a href="{{ url_for('movie_detail', slug=rel.slug) }}" class="legend-card movie-card">
+                <div class="card-img-wrap">
+                    <img src="{{ rel.poster_url }}" alt="{{ rel.title }}" loading="lazy" onerror="this.src='/static/images/default-movie.svg'">
+                    <div class="card-overlay"></div>
+                    <span class="card-cat">{{ rel.year }} &bull; {{ rel.language }}</span>
+                </div>
+                <div class="card-body">
+                    <h3>{{ rel.title }}</h3>
+                    <p>{{ rel.genre }}</p>
+                    <span class="card-meta">Dir. {{ rel.director }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

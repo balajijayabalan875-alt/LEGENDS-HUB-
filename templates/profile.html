@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}{{ person.name }} – LEGENDS HUB{% endblock %}
+
+{% block content %}
+<!-- Full-Width Cinematic Portrait Hero -->
+<section class="profile-hero">
+    <div class="profile-hero-bg" style="background-image: url('{{ person.image_url }}');"></div>
+    <div class="profile-hero-overlay"></div>
+    <div class="container profile-hero-content">
+        <div class="profile-portrait-frame">
+            <img src="{{ person.image_url }}" alt="{{ person.name }}" onerror="this.src='/static/images/default-portrait.svg'">
+        </div>
+        <div class="profile-hero-text">
+            <a href="{{ url_for('explore', category=person.category) }}" class="hero-badge">{{ person.category }}</a>
+            <h1 class="profile-name">{{ person.name }}</h1>
+            <p class="profile-profession">{{ person.profession }}</p>
+            <div class="profile-meta-pills">
+                <span>{{ person.nationality }}</span>
+                <span>Born: {{ person.dob }}</span>
+                {% if person.dod %}
+                <span>Died: {{ person.dod }}</span>
+                {% else %}
+                <span class="pill-gold">Living Legend</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Profile Body -->
+<section class="section">
+    <div class="container profile-layout">
+        <!-- Main Biography Column -->
+        <div class="profile-main">
+            <div class="bio-block">
+                <h2>Early Life</h2>
+                <p>{{ person.early_life }}</p>
+            </div>
+
+            <div class="bio-block">
+                <h2>Education</h2>
+                <p>{{ person.education }}</p>
+            </div>
+
+            <div class="bio-block">
+                <h2>Career Journey</h2>
+                <p>{{ person.career_journey }}</p>
+            </div>
+
+            <div class="bio-block">
+                <h2>Major Contributions</h2>
+                <p>{{ person.major_contributions }}</p>
+            </div>
+
+            {% if person.characteristics %}
+            <div class="bio-block">
+                <h2>Personality &amp; Characteristics</h2>
+                <div class="profile-meta-pills" style="margin-top: 0.75rem;">
+                    {% for trait in person.characteristics %}
+                    <span class="pill-gold">{{ trait }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if person.legacy %}
+            <div class="bio-block">
+                <h2>Legacy &amp; Influence</h2>
+                <p>{{ person.legacy }}</p>
+            </div>
+            {% endif %}
+
+            {% if person.timeline %}
+            <div class="bio-block">
+                <h2>Career Timeline</h2>
+                <div class="timeline">
+                    {% for item in person.timeline %}
+                    <div class="timeline-item">
+                        <div class="timeline-year">{{ item.year }}</div>
+                        <div class="timeline-event">{{ item.event }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if person.quotes %}
+            <div class="bio-block">
+                <h2>Famous Quotes</h2>
+                <div class="profile-quotes">
+                    {% for q in person.quotes %}
+                    <blockquote class="profile-quote">
+                        &ldquo;{{ q }}&rdquo;
+                    </blockquote>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="profile-sidebar">
+            <div class="sidebar-card">
+                <h3>Quick Facts</h3>
+                <dl class="facts-list">
+                    <dt>Full Name</dt>
+                    <dd>{{ person.name }}</dd>
+
+                    <dt>Date of Birth</dt>
+                    <dd>{{ person.dob }}</dd>
+
+                    {% if person.dod %}
+                    <dt>Date of Death</dt>
+                    <dd>{{ person.dod }}</dd>
+                    {% endif %}
+
+                    <dt>Nationality</dt>
+                    <dd>{{ person.nationality }}</dd>
+
+                    <dt>Birthplace</dt>
+                    <dd>{{ person.birthplace }}</dd>
+
+                    <dt>Profession</dt>
+                    <dd>{{ person.profession }}</dd>
+
+                    <dt>Category</dt>
+                    <dd><a href="{{ url_for('explore', category=person.category) }}" class="gold-link">{{ person.category }}</a></dd>
+                </dl>
+            </div>
+
+            {% if person.achievements %}
+            <div class="sidebar-card">
+                <h3>Key Achievements</h3>
+                <ul class="gold-list">
+                    {% for ach in person.achievements %}
+                    <li>{{ ach }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if person.awards %}
+            <div class="sidebar-card">
+                <h3>Awards &amp; Honours</h3>
+                <ul class="gold-list">
+                    {% for aw in person.awards %}
+                    <li>{{ aw }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            {% if person.interesting_facts %}
+            <div class="sidebar-card">
+                <h3>Interesting Facts</h3>
+                <ul class="gold-list">
+                    {% for fact in person.interesting_facts %}
+                    <li>{{ fact }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </aside>
+    </div>
+</section>
+
+<!-- Related Personalities -->
+{% if related %}
+<section class="section section-dark">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">More in {{ person.category }}</span>
+                <h2>Related Personalities</h2>
+            </div>
+            <a href="{{ url_for('explore', category=person.category) }}" class="view-all">View Category &rarr;</a>
+        </div>
+        <div class="cards-grid">
+            {% for rel in related %}
+            <a href="{{ url_for('profile', slug=rel.slug) }}" class="legend-card">
+                <div class="card-img-wrap">
+                    <img src="{{ rel.image_url }}" alt="{{ rel.name }}" loading="lazy" onerror="this.src='/static/images/default-portrait.svg'">
+                    <div class="card-overlay"></div>
+                    <span class="card-cat">{{ rel.category }}</span>
+                </div>
+                <div class="card-body">
+                    <h3>{{ rel.name }}</h3>
+                    <p>{{ rel.profession }}</p>
+                    <span class="card-meta">{{ rel.nationality }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
